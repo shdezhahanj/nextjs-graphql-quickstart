@@ -6,7 +6,8 @@ COPY prisma ./prisma
 COPY prisma.config.ts ./
 ENV HUSKY=0
 ENV DATABASE_URL=postgresql://postgres:postgres@localhost:5432/mydb
-RUN npm ci
+# postinstall runs codegen, which needs src/. That source is copied in the builder stage, so skip scripts here.
+RUN npm ci --ignore-scripts
 
 FROM node:24.13.0-alpine AS builder
 RUN apk add --no-cache libc6-compat
@@ -17,6 +18,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 ENV HUSKY=0
 ENV DATABASE_URL=postgresql://postgres:postgres@localhost:5432/mydb
 RUN npx prisma generate
+RUN npm run codegen
 RUN npm run build
 
 FROM node:24.13.0-alpine AS runner
