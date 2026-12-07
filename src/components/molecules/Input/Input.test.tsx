@@ -44,14 +44,19 @@ describe('Input', () => {
 		expect(screen.queryByText('Invalid')).not.toBeInTheDocument();
 	});
 
-	it('renders clickable icon buttons', async () => {
+	it('renders clickable icon buttons named by their labels', async () => {
 		const click = vi.fn();
 		render(
-			<Input leftIcon={{ name: 'Sun' }} rightIcon={{ name: 'Moon', click }} />,
+			<Input
+				leftIcon={{ name: 'Sun', label: 'Light mode' }}
+				rightIcon={{ name: 'Moon', label: 'Dark mode', click }}
+			/>,
 		);
-		await userEvent.click(screen.getByRole('img', { name: 'Moon' }));
+		await userEvent.click(screen.getByRole('button', { name: 'Dark mode' }));
 		expect(click).toHaveBeenCalledTimes(1);
-		expect(screen.getByRole('img', { name: 'Sun' })).toBeInTheDocument();
+		expect(
+			screen.getByRole('button', { name: 'Light mode' }),
+		).toBeInTheDocument();
 	});
 
 	it('forwards a ref to the input element', () => {

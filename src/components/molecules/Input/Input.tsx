@@ -24,13 +24,16 @@ export interface IInput extends InputHTMLAttributes<HTMLInputElement> {
 	feedback?: string;
 	className?: string;
 	inputClassName?: string;
+	/** Icon button. Its label names the button for assistive technology. */
 	rightIcon?: {
 		name: AvailableIcons;
+		label: string;
 		click?: () => void;
 		className?: string;
 	};
 	leftIcon?: {
 		name: AvailableIcons;
+		label: string;
 		click?: () => void;
 		className?: string;
 	};
@@ -101,6 +104,7 @@ export const Input = forwardRef<HTMLInputElement, IInput>(
 						>
 							<Icon
 								name={leftIcon.name}
+								label={leftIcon.label}
 								size="20px"
 								className={disabled ? 'opacity-30' : ''}
 							/>
@@ -119,6 +123,7 @@ export const Input = forwardRef<HTMLInputElement, IInput>(
 						>
 							<Icon
 								name={rightIcon.name}
+								label={rightIcon.label}
 								size="20px"
 								className={disabled ? 'opacity-30' : ''}
 							/>

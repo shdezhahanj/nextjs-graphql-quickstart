@@ -13,8 +13,8 @@ paths:
 - Server Components by default. Add `'use client'` only for hooks, events or browser APIs.
 - Styling: Tailwind CSS 4 utilities, `classnames` for conditional classes, theme tokens from `src/styles/theme`.
   No inline `style` attributes (the CSP forbids them): use literal Tailwind classes (see `STAGGER_CLASSES`).
-- Accessibility: semantic elements, labels, `aria-labelledby` on sections, keyboard operable. Icons that are
-  decorative get `aria-hidden`.
+- Accessibility: semantic elements, labels, `aria-labelledby` on sections, keyboard operable. Icons are
+  decorative (hidden) unless given a `label`; see `typography-icons.md`.
 - Tests (RTL): query by role/label/text first, `userEvent` for interaction, assert behaviour not class names
   (except variant styling). Use `renderWithProviders` from `test/render.tsx` when intl or redux is needed.
 - Stories double as browser tests in the `storybook` Vitest project: add one for every visible component.
