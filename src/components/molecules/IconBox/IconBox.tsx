@@ -13,9 +13,9 @@ const IconBox: FC<IProps> = ({ icon, title }) => {
 			<Icon
 				name={icon}
 				size="3.5em"
-				className="relative z-10 mx-auto text-primary transition-transform duration-300 group-hover:scale-110"
+				className="relative z-content mx-auto text-primary transition-transform duration-300 group-hover:scale-110"
 			/>
-			<Typography.Text className="relative z-10 font-medium">
+			<Typography.Text className="relative z-content font-medium">
 				{title}
 			</Typography.Text>
 		</div>

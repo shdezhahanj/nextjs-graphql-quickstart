@@ -96,7 +96,7 @@ export default async function HomePage({ params }: IPageProps) {
 							</Typography.Title>
 						</div>
 
-						<Typography.Paragraph className="mx-auto max-w-2xl text-lg leading-relaxed text-text-secondary sm:text-xl">
+						<Typography.Paragraph className="mx-auto max-w-2xl text-lg leading-relaxed text-tx-secondary sm:text-xl">
 							{t('description')}
 						</Typography.Paragraph>
 					</div>
@@ -142,7 +142,7 @@ export default async function HomePage({ params }: IPageProps) {
 						>
 							{t('capabilitiesTitle')}
 						</Typography.Title>
-						<Typography.Paragraph className="mx-auto max-w-2xl text-base text-text-secondary sm:text-lg">
+						<Typography.Paragraph className="mx-auto max-w-2xl text-base text-tx-secondary sm:text-lg">
 							{t('capabilitiesDescription')}
 						</Typography.Paragraph>
 					</div>
@@ -181,7 +181,7 @@ export default async function HomePage({ params }: IPageProps) {
 						>
 							{t('techStack')}
 						</Typography.Title>
-						<Typography.Paragraph className="mx-auto max-w-2xl text-base text-text-secondary sm:text-lg">
+						<Typography.Paragraph className="mx-auto max-w-2xl text-base text-tx-secondary sm:text-lg">
 							{t('techStackDescription')}
 						</Typography.Paragraph>
 					</div>
@@ -213,7 +213,7 @@ export default async function HomePage({ params }: IPageProps) {
 						>
 							{t('readyToStart')}
 						</Typography.Title>
-						<Typography.Paragraph className="mx-auto max-w-xl text-text-secondary">
+						<Typography.Paragraph className="mx-auto max-w-xl text-tx-secondary">
 							{t('readyDescription')}
 						</Typography.Paragraph>
 						<div className="flex flex-col gap-4 sm:flex-row">

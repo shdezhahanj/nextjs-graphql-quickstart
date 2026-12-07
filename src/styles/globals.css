@@ -1,5 +1,5 @@
-@import "./theme/index.css";
 @import "tailwindcss/index.css";
+@import "./theme/index.css";
 
 html {
 	scroll-behavior: smooth;

@@ -44,9 +44,9 @@ export const QuoteRefresh: FC<IProps> = ({ initialQuote }) => {
 							name="React"
 							size="3em"
 							aria-hidden="true"
-							className="absolute right-6 top-6 opacity-10 text-text-secondary sm:right-10 sm:top-10"
+							className="absolute right-6 top-6 opacity-10 text-tx-secondary sm:right-10 sm:top-10"
 						/>
-						<blockquote className="relative z-10 text-xl italic leading-relaxed sm:text-2xl">
+						<blockquote className="relative z-content text-xl italic leading-relaxed sm:text-2xl">
 							<p>&ldquo;{quote.quote}&rdquo;</p>
 						</blockquote>
 						<figcaption className="flex items-center gap-3">

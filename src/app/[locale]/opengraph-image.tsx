@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { hasLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
+import { STATIC_COLORS } from '@/config/colors';
 import { site } from '@/config/site';
 import { routing } from '@/i18n/routing';
 
@@ -28,8 +29,8 @@ export default async function Image({ params }: IProps) {
 				flexDirection: 'column',
 				justifyContent: 'center',
 				padding: 80,
-				background: 'linear-gradient(135deg, #50bfe8 0%, #70d3ba 100%)',
-				color: '#0f172a',
+				background: `linear-gradient(135deg, ${STATIC_COLORS.light.primary} 0%, ${STATIC_COLORS.light.accent} 100%)`,
+				color: STATIC_COLORS.light.text,
 			}}
 		>
 			<div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.1 }}>

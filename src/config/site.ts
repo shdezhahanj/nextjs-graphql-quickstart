@@ -1,3 +1,4 @@
+import { STATIC_COLORS } from './colors';
 import { env } from './env';
 
 /**
@@ -23,7 +24,10 @@ export const site = {
 		/** Twitter/X handle including the @, or empty when there is none. */
 		twitter: '',
 	},
-	themeColor: { light: '#ffffff', dark: '#0f172a' },
+	themeColor: {
+		light: STATIC_COLORS.light.background,
+		dark: STATIC_COLORS.dark.background,
+	},
 	/** AI crawler policy used by robots.txt. */
 	aiCrawlers: {
 		/** AI search / answer engines (OAI-SearchBot, Claude-SearchBot, PerplexityBot). */

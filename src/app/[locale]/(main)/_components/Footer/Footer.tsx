@@ -11,19 +11,19 @@ export const Footer: FC = () => {
 	return (
 		<footer className="flex w-full border-t border-t-br-regular bg-background-component py-6">
 			<div className="mx-auto flex flex-wrap items-center justify-center gap-3 px-4">
-				<span className="text-sm text-gray-500">
+				<span className="text-sm text-tx-secondary">
 					{t('by', { name: site.author.name })}
 				</span>
 				<I18nLink
 					href="/privacy"
-					className="text-sm text-gray-500 transition-colors hover:text-primary"
+					className="text-sm text-tx-secondary transition-colors hover:text-primary"
 				>
 					{t('privacy')}
 				</I18nLink>
 				{/* llms.txt is a static file at the root, so it is not locale-prefixed. */}
 				<a
 					href="/llms.txt"
-					className="text-sm text-gray-500 transition-colors hover:text-primary"
+					className="text-sm text-tx-secondary transition-colors hover:text-primary"
 				>
 					{t('forAi')}
 				</a>
@@ -35,7 +35,7 @@ export const Footer: FC = () => {
 					<Icon
 						size="1.5em"
 						name="Globe"
-						className="text-gray-500 transition-colors hover:text-primary"
+						className="text-tx-secondary transition-colors hover:text-primary"
 					/>
 				</Link>
 				<Link
@@ -46,7 +46,7 @@ export const Footer: FC = () => {
 					<Icon
 						size="1.5em"
 						name="GitHub"
-						className="text-gray-500 transition-colors hover:text-primary"
+						className="text-tx-secondary transition-colors hover:text-primary"
 					/>
 				</Link>
 				<Link
@@ -57,7 +57,7 @@ export const Footer: FC = () => {
 					<Icon
 						size="1.5em"
 						name="LinkedIn"
-						className="text-gray-500 transition-colors hover:text-primary"
+						className="text-tx-secondary transition-colors hover:text-primary"
 					/>
 				</Link>
 			</div>

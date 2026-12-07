@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { STATIC_COLORS } from '@/config/colors';
 
 export default function manifest(): MetadataRoute.Manifest {
 	return {
@@ -9,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
 		start_url: '/',
 		display: 'standalone',
 		orientation: 'portrait',
-		background_color: '#ffffff',
-		theme_color: '#50bfe8',
+		background_color: STATIC_COLORS.light.background,
+		theme_color: STATIC_COLORS.light.primary,
 		icons: [
 			{
 				src: '/assets/img/icon-72x72.png',

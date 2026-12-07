@@ -13,7 +13,7 @@ export const PrivacyContent: FC = () => {
 				<Typography.Title level="h1" className="text-4xl font-bold">
 					{t('title')}
 				</Typography.Title>
-				<Typography.Paragraph className="text-lg text-text-secondary">
+				<Typography.Paragraph className="text-lg text-tx-secondary">
 					{t('intro')}
 				</Typography.Paragraph>
 			</header>

@@ -20,13 +20,13 @@ export const NotFoundView: FC = () => {
 				<Typography.Title level="h1" className="text-4xl font-bold">
 					{t('title')}
 				</Typography.Title>
-				<Typography.Paragraph className="text-lg text-text-secondary">
+				<Typography.Paragraph className="text-lg text-tx-secondary">
 					{t('description')}
 				</Typography.Paragraph>
 			</div>
 
 			<div className="flex flex-col items-center gap-4">
-				<Typography.Text className="text-sm text-text-tertiary">
+				<Typography.Text className="text-sm text-tx-secondary">
 					{t('errorCode')}
 				</Typography.Text>
 				<Button

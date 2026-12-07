@@ -17,15 +17,15 @@ export const FeatureCard: FC<IProps> = ({ icon, title, description }) => {
 				name={icon}
 				size="2.5em"
 				aria-hidden="true"
-				className="relative z-10 text-primary transition-transform duration-300 group-hover:scale-110"
+				className="relative z-content text-primary transition-transform duration-300 group-hover:scale-110"
 			/>
 			<Typography.Title
 				level="h3"
-				className="relative z-10 text-lg font-semibold"
+				className="relative z-content text-lg font-semibold"
 			>
 				{title}
 			</Typography.Title>
-			<Typography.Paragraph className="relative z-10 text-sm leading-relaxed text-text-secondary">
+			<Typography.Paragraph className="relative z-content text-sm leading-relaxed text-tx-secondary">
 				{description}
 			</Typography.Paragraph>
 		</article>
