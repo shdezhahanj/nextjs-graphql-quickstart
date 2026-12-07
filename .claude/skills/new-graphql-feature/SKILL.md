@@ -12,8 +12,10 @@ description: Add a GraphQL feature end to end test-first - Prisma model, migrati
 3. **Resolver (red/green):** `src/graphql/resolvers/<Type>.server.test.ts` using
    `createYogaServer({ isDev: false }).fetch(...)` with the data function mocked, covering success, empty and error masking.
    Then `src/graphql/resolvers/<Type>.ts` (`builder.prismaObject` + `builder.queryField` / `mutationField`) and import it in `schema.ts`.
-4. **Client document:** add the gql document in `src/graphql/gql/`. Server Components call `src/server/*` directly;
-   client components use Apollo hooks (mock them in tests).
+4. **Client document:** add a named operation in `src/graphql/gql/` (`query GetThing { ... }`, never anonymous).
+   Run `npm run codegen`, which prints `src/graphql/schema.graphql` from the builder and regenerates
+   `src/generated/graphql.ts`. Import the result type from `@/generated/graphql`; never hand-write it.
+   Server Components call `src/server/*` directly; client components use Apollo hooks (mock them in tests).
 5. **Seed:** extend `prisma/mock-data.ts` and `prisma/seed.ts`.
 6. Mutations: validate inputs (zod) and add tests for invalid input.
 7. `npm run verify`, `npm run test:coverage`; extend `e2e/` if the feature is user-visible.

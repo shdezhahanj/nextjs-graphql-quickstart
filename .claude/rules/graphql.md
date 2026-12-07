@@ -8,7 +8,7 @@ paths:
 # GraphQL and server code
 
 - Schema: Pothos in `src/graphql/builder.ts` (`@pothos/plugin-prisma`), assembled in `schema.ts`,
-  one resolver file per type in `src/graphql/resolvers/`. Client documents live in `src/graphql/gql/`.
+  one resolver file per type in `src/graphql/resolvers/`. Client documents live in `src/graphql/gql/` as named operations; their result types come from codegen (see `graphql-types.md`).
 - Resolvers stay thin: call a data function from `src/server/*` (test-first, mocking `@/lib/prisma`),
   pass the Pothos `query` object through so only requested fields are loaded.
 - The HTTP server is `createYogaServer({ isDev })` in `src/graphql/yoga.ts`; the route file only re-exports

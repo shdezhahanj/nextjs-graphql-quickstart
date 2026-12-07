@@ -16,6 +16,7 @@
 			"!**/prisma.ts",
 			"!**/styles/theme",
 			"!**/src/generated",
+			"!**/schema.graphql",
 			"!**/storybook-static",
 			"!**/coverage",
 			"!**/*.md",

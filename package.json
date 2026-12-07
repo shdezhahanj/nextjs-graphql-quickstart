@@ -14,7 +14,7 @@
 		"format:fix": "biome check --fix --unsafe",
 		"type-check": "tsc --noEmit",
 		"prepare": "husky",
-		"postinstall": "prisma generate",
+		"postinstall": "prisma generate && npm run codegen",
 		"storybook": "storybook dev -p 6006",
 		"build-storybook": "storybook build",
 		"test": "vitest",
@@ -22,7 +22,9 @@
 		"test:unit": "vitest run --project unit --project server",
 		"test:coverage": "vitest run --project unit --project server --coverage",
 		"test:e2e": "playwright test",
-		"verify": "npm run lint && npm run type-check && npm run test:run"
+		"schema:print": "tsx scripts/print-schema.ts",
+		"codegen": "npm run schema:print && graphql-codegen",
+		"verify": "npm run codegen && npm run lint && npm run type-check && npm run test:run"
 	},
 	"dependencies": {
 		"@apollo/client": "4.3.9",
@@ -57,6 +59,9 @@
 		"@commitlint/cli": "21.3.0",
 		"@commitlint/config-conventional": "21.3.0",
 		"@commitlint/types": "21.3.0",
+		"@graphql-codegen/cli": "^8.0.0",
+		"@graphql-codegen/typescript": "^7.0.1",
+		"@graphql-codegen/typescript-operations": "^7.0.4",
 		"@playwright/test": "1.65.2",
 		"@storybook/addon-a11y": "11.0.2",
 		"@storybook/addon-docs": "11.0.2",

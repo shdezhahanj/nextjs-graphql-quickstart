@@ -12,9 +12,3 @@ export interface ICapability {
 	icon: AvailableIcons;
 	key: string;
 }
-
-export interface ISentence {
-	id: string;
-	quote?: string | null;
-	author?: string | null;
-}

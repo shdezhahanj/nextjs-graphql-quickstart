@@ -4,24 +4,21 @@ import { useLazyQuery } from '@apollo/client/react';
 import { useTranslations } from 'next-intl';
 import { type FC, useState } from 'react';
 import { Button, Icon, Typography } from '@/components';
+import type { GetSentencesQuery, Sentence } from '@/generated/graphql';
 import { GetSentences } from '@/graphql/gql/main-gql';
-import type { ISentence } from '@/types/global';
 
 interface IProps {
 	/** Quote rendered on the server, so it is part of the HTML crawlers see. */
-	initialQuote: ISentence | null;
-}
-
-interface ISentenceData {
-	sentence?: ISentence | null;
+	initialQuote: Sentence | null;
 }
 
 export const QuoteRefresh: FC<IProps> = ({ initialQuote }) => {
 	const t = useTranslations('HomePage');
-	const [quote, setQuote] = useState<ISentence | null>(initialQuote);
-	const [fetchQuote, { loading }] = useLazyQuery<ISentenceData>(GetSentences, {
-		fetchPolicy: 'network-only',
-	});
+	const [quote, setQuote] = useState<Sentence | null>(initialQuote);
+	const [fetchQuote, { loading }] = useLazyQuery<GetSentencesQuery>(
+		GetSentences,
+		{ fetchPolicy: 'network-only' },
+	);
 
 	const refresh = async () => {
 		const { data } = await fetchQuote();
