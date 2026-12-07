@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { FC } from 'react';
 import { Icon } from '@/components';
+import { site } from '@/config/site';
 import { Link as I18nLink } from '@/i18n/routing';
 
 export const Footer: FC = () => {
@@ -9,45 +10,54 @@ export const Footer: FC = () => {
 
 	return (
 		<footer className="flex w-full border-t border-t-br-regular bg-background-component py-6">
-			<div className="mx-auto flex items-center gap-3">
-				<span className="text-sm text-gray-500">By: Shekoofeh Dezhahanj</span>
+			<div className="mx-auto flex flex-wrap items-center justify-center gap-3 px-4">
+				<span className="text-sm text-gray-500">
+					{t('by', { name: site.author.name })}
+				</span>
 				<I18nLink
 					href="/privacy"
-					className="text-sm text-gray-500 hover:text-primary transition-colors"
+					className="text-sm text-gray-500 transition-colors hover:text-primary"
 				>
 					{t('privacy')}
 				</I18nLink>
+				{/* llms.txt is a static file at the root, so it is not locale-prefixed. */}
+				<a
+					href="/llms.txt"
+					className="text-sm text-gray-500 transition-colors hover:text-primary"
+				>
+					{t('forAi')}
+				</a>
 				<Link
-					href="http://shekoofehdezhahanj.com"
+					href={site.author.url}
 					target="_blank"
-					aria-label="Personal website"
+					aria-label={t('websiteLabel')}
 				>
 					<Icon
 						size="1.5em"
 						name="Globe"
-						className="text-gray-500 hover:text-primary transition-colors"
+						className="text-gray-500 transition-colors hover:text-primary"
 					/>
 				</Link>
 				<Link
-					href="https://github.com/shdezhahanj"
+					href={site.social.github}
 					target="_blank"
-					aria-label="GitHub"
+					aria-label={t('githubLabel')}
 				>
 					<Icon
 						size="1.5em"
 						name="GitHub"
-						className="text-gray-500 hover:text-primary transition-colors"
+						className="text-gray-500 transition-colors hover:text-primary"
 					/>
 				</Link>
 				<Link
-					href="https://linkedin.com/in/shekoofeh-dezhahanj"
+					href={site.social.linkedin}
 					target="_blank"
-					aria-label="LinkedIn"
+					aria-label={t('linkedinLabel')}
 				>
 					<Icon
 						size="1.5em"
 						name="LinkedIn"
-						className="text-gray-500 hover:text-primary transition-colors"
+						className="text-gray-500 transition-colors hover:text-primary"
 					/>
 				</Link>
 			</div>

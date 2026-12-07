@@ -11,6 +11,12 @@ import { Prisma } from './icons/Prisma';
 import { NextJs } from './icons/NextJs';
 import { LinkedIn } from './icons/LinkedIn';
 import { Globe } from './icons/Globe';
+import { Flask } from './icons/Flask';
+import { Search } from './icons/Search';
+import { Lock } from './icons/Lock';
+import { Shield } from './icons/Shield';
+import { Languages } from './icons/Languages';
+import { Bot } from './icons/Bot';
 
 export const Icons = {
 	Moon,
@@ -26,4 +32,10 @@ export const Icons = {
 	NextJs,
 	LinkedIn,
 	Globe,
+	Flask,
+	Search,
+	Lock,
+	Shield,
+	Languages,
+	Bot,
 };

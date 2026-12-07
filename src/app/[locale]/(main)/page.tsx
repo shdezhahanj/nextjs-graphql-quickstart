@@ -5,14 +5,15 @@ import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Icon, Typography } from '@/components';
 import { defaultButtonClasses } from '@/components/atoms/Button/Button';
+import { FeatureCard } from '@/components/molecules/FeatureCard/FeatureCard';
 import IconBox from '@/components/molecules/IconBox/IconBox';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { site } from '@/config/site';
-import { type LocaleType, routing } from '@/i18n/routing';
+import { Link as I18nLink, type LocaleType, routing } from '@/i18n/routing';
 import { getNonce } from '@/lib/nonce';
 import { absoluteUrl, buildMetadata, localizedPath } from '@/lib/seo';
 import { getRandomSentence } from '@/server/sentences';
-import { FEATURES, STAGGER_CLASSES } from '@/utils/constants';
+import { CAPABILITIES, FEATURES, STAGGER_CLASSES } from '@/utils/constants';
 import { QuoteRefresh } from './_components/QuoteRefresh/QuoteRefresh';
 
 interface IPageProps {
@@ -127,6 +128,45 @@ export default async function HomePage({ params }: IPageProps) {
 				</div>
 			</section>
 
+			{/* Capabilities Section: the features this template ships with */}
+			<section
+				aria-labelledby="capabilities-heading"
+				className="w-full px-6 py-16"
+			>
+				<div className="mx-auto w-full max-w-6xl">
+					<div className="mb-12 flex flex-col items-center gap-4 text-center">
+						<Typography.Title
+							level="h2"
+							id="capabilities-heading"
+							className="text-3xl font-bold sm:text-4xl lg:text-5xl"
+						>
+							{t('capabilitiesTitle')}
+						</Typography.Title>
+						<Typography.Paragraph className="mx-auto max-w-2xl text-base text-text-secondary sm:text-lg">
+							{t('capabilitiesDescription')}
+						</Typography.Paragraph>
+					</div>
+
+					<ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+						{CAPABILITIES.map((item, index) => (
+							<li
+								key={item.id}
+								className={classNames(
+									'animate-fade-in [animation-fill-mode:backwards]',
+									STAGGER_CLASSES[index],
+								)}
+							>
+								<FeatureCard
+									icon={item.icon}
+									title={t(`capabilities.${item.key}.title`)}
+									description={t(`capabilities.${item.key}.description`)}
+								/>
+							</li>
+						))}
+					</ul>
+				</div>
+			</section>
+
 			{/* Tech Stack Section */}
 			<section
 				aria-labelledby="tech-stack-heading"
@@ -176,18 +216,31 @@ export default async function HomePage({ params }: IPageProps) {
 						<Typography.Paragraph className="mx-auto max-w-xl text-text-secondary">
 							{t('readyDescription')}
 						</Typography.Paragraph>
-						<a
-							href={site.social.repository}
-							target="_blank"
-							className={classNames(
-								'cursor-pointer justify-center gap-3 transition-all hover:scale-105 hover:shadow-xl',
-								defaultButtonClasses.contained.primary,
-							)}
-							rel="noreferrer"
-						>
-							<Icon name="GitHub" className="my-auto" size="1.3em" />
-							<span className="my-auto font-semibold">{t('starOnGitHub')}</span>
-						</a>
+						<div className="flex flex-col gap-4 sm:flex-row">
+							<a
+								href={site.social.repository}
+								target="_blank"
+								className={classNames(
+									'cursor-pointer justify-center gap-3 transition-all hover:scale-105 hover:shadow-xl',
+									defaultButtonClasses.contained.primary,
+								)}
+								rel="noreferrer"
+							>
+								<Icon name="GitHub" className="my-auto" size="1.3em" />
+								<span className="my-auto font-semibold">
+									{t('starOnGitHub')}
+								</span>
+							</a>
+							<I18nLink
+								href="/privacy"
+								className={classNames(
+									'cursor-pointer justify-center gap-3 transition-all hover:scale-105',
+									defaultButtonClasses.outlined.primary,
+								)}
+							>
+								{t('privacyCta')}
+							</I18nLink>
+						</div>
 					</div>
 				</div>
 			</section>

@@ -1,9 +1,10 @@
 'use client';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { type FC, useTransition } from 'react';
 import { Button, Icon, SelectBox, Typography } from '@/components';
+import { site } from '@/config/site';
 import { type LocaleType, usePathname, useRouter } from '@/i18n/routing';
 import { selectTheme, setTheme } from '@/stores/reducers/themeSlice';
 import { useAppDispatch, useAppSelector } from '@/stores/reduxHooks';
@@ -15,6 +16,7 @@ export const Header: FC = () => {
 	const pathname = usePathname();
 	const params = useParams();
 	const locale = useLocale();
+	const t = useTranslations('Header');
 	const dispatch = useAppDispatch();
 	const theme = useAppSelector(selectTheme);
 
@@ -40,9 +42,7 @@ export const Header: FC = () => {
 			<div className="mx-auto flex w-full max-w-5xl justify-between">
 				<div className="flex gap-2">
 					<Image src="/assets/svg/logo.svg" alt="logo" width={24} height={24} />
-					<Typography.Text className="font-medium">
-						Nextjs GraphQL Quickstart
-					</Typography.Text>
+					<Typography.Text className="font-medium">{site.name}</Typography.Text>
 				</div>
 				<div className="flex gap-4">
 					<SelectBox
@@ -51,7 +51,7 @@ export const Header: FC = () => {
 						disabled={isPending}
 						defaultValue={locale}
 					/>
-					<Button onClick={clickChangeTheme}>
+					<Button onClick={clickChangeTheme} aria-label={t('toggleTheme')}>
 						<Icon name={theme === 'dark' ? 'Sun' : 'Moon'} />
 					</Button>
 				</div>

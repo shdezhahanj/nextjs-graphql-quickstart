@@ -30,4 +30,23 @@ test.describe('home page', () => {
 		await requested;
 		await expect(page.locator('blockquote')).toBeVisible();
 	});
+
+	test('lists the six capability cards', async ({ page }) => {
+		await page.goto('/');
+		const capabilities = page.locator(
+			'section[aria-labelledby="capabilities-heading"]',
+		);
+		await expect(capabilities.getByRole('heading', { level: 3 })).toHaveCount(
+			6,
+		);
+	});
+
+	test('links to the privacy statement from the call to action', async ({
+		page,
+	}) => {
+		await page.goto('/');
+		await expect(
+			page.getByRole('link', { name: 'Read our privacy statement' }),
+		).toHaveAttribute('href', '/privacy');
+	});
 });

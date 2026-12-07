@@ -1,4 +1,4 @@
-import type { IFeature } from '@/types/global';
+import type { ICapability, IFeature } from '@/types/global';
 
 export const LANGUAGES = [
 	{
@@ -52,6 +52,16 @@ export const FEATURES: IFeature[] = [
 		icon: 'Biome',
 		title: 'Biome',
 	},
+];
+
+/** Capability cards on the home page. Copy lives in `messages/*.json` under `HomePage.capabilities`. */
+export const CAPABILITIES: ICapability[] = [
+	{ id: 1, icon: 'Flask', key: 'testFirst' },
+	{ id: 2, icon: 'Search', key: 'seoAi' },
+	{ id: 3, icon: 'Lock', key: 'privacy' },
+	{ id: 4, icon: 'Shield', key: 'security' },
+	{ id: 5, icon: 'Languages', key: 'languages' },
+	{ id: 6, icon: 'Bot', key: 'aiAssistant' },
 ];
 
 /**

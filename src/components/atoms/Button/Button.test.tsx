@@ -44,6 +44,17 @@ describe('Button', () => {
 		expect(screen.getByRole('button')).toHaveClass('w-full');
 	});
 
+	it('exposes an aria-label when the visible content has no text', () => {
+		render(
+			<Button aria-label="Toggle theme">
+				<span aria-hidden="true">◐</span>
+			</Button>,
+		);
+		expect(
+			screen.getByRole('button', { name: 'Toggle theme' }),
+		).toBeInTheDocument();
+	});
+
 	it('calls onClick when clicked', async () => {
 		const onClick = vi.fn();
 		render(<Button onClick={onClick}>Go</Button>);
