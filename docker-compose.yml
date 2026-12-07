@@ -5,7 +5,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      DATABASE_URL: postgresql://postgres:postgres@db:5432/mydb
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/mydb
     depends_on:
       db:
         condition: service_healthy
@@ -14,7 +14,7 @@ services:
   db:
     image: postgres:18-alpine
     environment:
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: mydb
     volumes:
       - db-data:/var/lib/postgresql/data

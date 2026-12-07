@@ -18,4 +18,5 @@ html[data-theme="dark"] {
 
 	--color-hero-glow: rgba(80, 191, 232, 0.2);
 	--color-card-hover: rgba(80, 191, 232, 0.08);
+	--color-shadow: #000000;
 }

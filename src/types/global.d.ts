@@ -5,3 +5,10 @@ export interface IFeature {
 	icon: AvailableIcons;
 	title: string;
 }
+
+/** A home-page capability card. `key` points at `HomePage.capabilities.<key>` in messages. */
+export interface ICapability {
+	id: number;
+	icon: AvailableIcons;
+	key: string;
+}

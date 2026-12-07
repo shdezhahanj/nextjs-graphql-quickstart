@@ -1,4 +1,7 @@
 @theme {
+	/* Remove Tailwind's default colour palette. Only the tokens below exist. */
+	--color-*: initial;
+
 	--color-background: #ffffff;
 	--color-background-component: #dee7f2;
 	--color-primary: #50bfe8;
@@ -16,6 +19,9 @@
 	--color-tx-placeholder: #727272;
 	--color-tx-secondary: #666666;
 
+	/* Box-shadow colour. Tailwind's default shadows use black literals; these use this token. */
+	--color-shadow: #000000;
+
 	--color-hero-glow: rgba(80, 191, 232, 0.15);
 	--color-card-hover: rgba(80, 191, 232, 0.05);
 
@@ -24,6 +30,32 @@
 	--breakpoint-lg: 992px;
 	--breakpoint-xl: 1200px;
 	--breakpoint-xxl: 1400px;
+
+	/* Box shadows, same sizes as Tailwind's defaults, coloured by --color-shadow. */
+	--shadow: 0 1px 3px 0 color-mix(in srgb, var(--color-shadow) 10%, transparent),
+		0 1px 2px -1px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+	--shadow-xs: 0 1px 2px 0 color-mix(in srgb, var(--color-shadow) 5%, transparent);
+	--shadow-sm: 0 1px 3px 0 color-mix(in srgb, var(--color-shadow) 10%, transparent),
+		0 1px 2px -1px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+	--shadow-md: 0 4px 6px -1px color-mix(in srgb, var(--color-shadow) 10%, transparent),
+		0 2px 4px -2px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+	--shadow-lg: 0 10px 15px -3px color-mix(in srgb, var(--color-shadow) 10%, transparent),
+		0 4px 6px -4px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+	--shadow-xl: 0 20px 25px -5px color-mix(in srgb, var(--color-shadow) 10%, transparent),
+		0 8px 10px -6px color-mix(in srgb, var(--color-shadow) 10%, transparent);
+	--shadow-2xl: 0 25px 50px -12px color-mix(in srgb, var(--color-shadow) 25%, transparent);
+
+	/* Stacking layers, used through the z-content and z-header utilities below. Components never write z-<number>. */
+	/* Content above a card's decorative layers (glows, overlays, watermark icons). */
+	--z-content: 10;
+	/* The pinned site header, so scrolling content passes beneath it. */
+	--z-header: 40;
 }
 
+@utility z-content {
+	z-index: var(--z-content);
+}
 
+@utility z-header {
+	z-index: var(--z-header);
+}

@@ -1,7 +1,7 @@
 import { gql } from '@apollo/client';
 
 export const GetSentences = gql`
-  query {
+  query GetSentences {
     sentence {
       id
       quote

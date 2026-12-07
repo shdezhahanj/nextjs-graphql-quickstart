@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { type FC, forwardRef, type InputHTMLAttributes } from 'react';
+import { forwardRef, type InputHTMLAttributes } from 'react';
 import { type AvailableIcons, Icon } from '@/components/atoms/Icon/Icon';
 import { Typography } from '@/components/atoms/Typography/Typography';
 import { Feedback } from './Feedback';
@@ -24,18 +24,21 @@ export interface IInput extends InputHTMLAttributes<HTMLInputElement> {
 	feedback?: string;
 	className?: string;
 	inputClassName?: string;
+	/** Icon button. Its label names the button for assistive technology. */
 	rightIcon?: {
 		name: AvailableIcons;
+		label: string;
 		click?: () => void;
 		className?: string;
 	};
 	leftIcon?: {
 		name: AvailableIcons;
+		label: string;
 		click?: () => void;
 		className?: string;
 	};
 }
-export const Input: FC<IInput> = forwardRef<HTMLInputElement, IInput>(
+export const Input = forwardRef<HTMLInputElement, IInput>(
 	(
 		{
 			id,
@@ -101,6 +104,7 @@ export const Input: FC<IInput> = forwardRef<HTMLInputElement, IInput>(
 						>
 							<Icon
 								name={leftIcon.name}
+								label={leftIcon.label}
 								size="20px"
 								className={disabled ? 'opacity-30' : ''}
 							/>
@@ -119,6 +123,7 @@ export const Input: FC<IInput> = forwardRef<HTMLInputElement, IInput>(
 						>
 							<Icon
 								name={rightIcon.name}
+								label={rightIcon.label}
 								size="20px"
 								className={disabled ? 'opacity-30' : ''}
 							/>

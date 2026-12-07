@@ -7,7 +7,10 @@ interface IProps {
 	variant?: 'contained' | 'outlined';
 	color?: 'primary';
 	type?: 'submit' | 'button';
+	disabled?: boolean;
 	onClick?: () => void;
+	/** Accessible name, needed when the visible content is an icon only. */
+	'aria-label'?: string;
 }
 
 export const Button: FC<IProps> = ({
@@ -16,7 +19,9 @@ export const Button: FC<IProps> = ({
 	color,
 	className,
 	onClick,
+	disabled,
 	type = 'button',
+	'aria-label': ariaLabel,
 }) => {
 	return (
 		<button
@@ -27,6 +32,8 @@ export const Button: FC<IProps> = ({
 				className,
 			)}
 			type={type}
+			disabled={disabled}
+			aria-label={ariaLabel}
 		>
 			{children}
 		</button>

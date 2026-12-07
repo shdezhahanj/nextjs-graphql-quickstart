@@ -1,19 +1,82 @@
 {
 	"HomePage": {
-		"badge": "Production Ready Template",
+		"badge": "Test-first · SEO and AI-search ready · Privacy first",
 		"title": "Next.js GraphQL Quickstart",
-		"description": "A modern, full-stack web application template designed to help you get started quickly with Next.js, GraphQL, Prisma, Apollo Client, and Redux Toolkit. Build dynamic and performant applications using the latest technologies.",
+		"description": "A production-ready full-stack template with Next.js 16, GraphQL, Prisma and Apollo Client. Every feature is built test-first, and the site is ready for search engines, AI answer engines and privacy-conscious visitors from day one.",
 		"viewSource": "View on GitHub",
-		"techStack": "Built With Modern Tech Stack",
+		"techStack": "Built With a Modern Stack",
 		"techStackDescription": "Leveraging the best tools and frameworks to deliver exceptional web experiences with type safety, performance, and developer experience in mind.",
+		"capabilitiesTitle": "What you get out of the box",
+		"capabilitiesDescription": "Each capability is part of this template, so every project you start from it inherits the same standards.",
+		"capabilities": {
+			"testFirst": {
+				"title": "Test-first",
+				"description": "Vitest, React Testing Library, Playwright and Storybook, with coverage thresholds and hooks that check every change."
+			},
+			"seoAi": {
+				"title": "SEO and AI search",
+				"description": "Server-rendered content, canonical and hreflang metadata, JSON-LD, a sitemap, robots.txt and llms.txt."
+			},
+			"privacy": {
+				"title": "Privacy by default",
+				"description": "No cookies, no trackers and self-hosted fonts. A privacy page ships in both languages."
+			},
+			"security": {
+				"title": "Hardened security",
+				"description": "A nonce-based Content Security Policy, HSTS and security headers. GraphQL introspection is off in production."
+			},
+			"languages": {
+				"title": "Two languages",
+				"description": "English and Dutch with locale-aware routes, translated metadata and a language switcher."
+			},
+			"aiAssistant": {
+				"title": "Ready for AI assistants",
+				"description": "A Claude Code setup with project rules, skills, subagents and hooks that enforce the test-first workflow."
+			}
+		},
+		"privacyCta": "Read our privacy statement",
 		"readyToStart": "Ready to Start Building?",
 		"readyDescription": "Clone the repository and start building your next amazing project with this powerful, production-ready template.",
-		"starOnGitHub": "Star on GitHub"
+		"starOnGitHub": "Star on GitHub",
+		"quoteHeading": "Quote of the moment",
+		"newQuote": "New quote"
+	},
+	"Header": {
+		"toggleTheme": "Toggle theme"
 	},
 	"NotFound": {
 		"title": "404 - Page Not Found",
 		"description": "Sorry, the page you are looking for doesn't exist or has been moved.",
 		"errorCode": "Error Code: 404",
 		"goHome": "Go Home"
+	},
+	"Metadata": {
+		"siteDescription": "A modern, full-stack Next.js starter with GraphQL, Prisma, Apollo Client and Redux Toolkit, built test-first with strong SEO and privacy defaults.",
+		"homeTitle": "Next.js GraphQL Quickstart - a test-first full-stack starter",
+		"homeDescription": "A production-ready Next.js 16 starter with GraphQL (Yoga and Pothos), Prisma, Apollo Client, Redux Toolkit, Tailwind CSS, i18n, SEO and privacy built in.",
+		"privacyTitle": "Privacy",
+		"privacyDescription": "This site sets no cookies and uses no trackers. Read what data is processed and how to add consent-based analytics.",
+		"notFoundTitle": "Page not found",
+		"ogAlt": "Next.js GraphQL Quickstart"
+	},
+	"Footer": {
+		"privacy": "Privacy",
+		"by": "By {name}",
+		"forAi": "For AI tools (llms.txt)",
+		"websiteLabel": "Personal website",
+		"githubLabel": "GitHub",
+		"linkedinLabel": "LinkedIn"
+	},
+	"Privacy": {
+		"title": "Privacy",
+		"intro": "We keep this site as private as possible. This page explains what is and is not processed when you visit.",
+		"cookiesTitle": "Cookies and trackers",
+		"cookiesBody": "This site does not set any cookies and contains no analytics, advertising or tracking scripts. Your preferred theme is stored in your own browser (local storage) and never sent to a server.",
+		"fontsTitle": "Fonts and third parties",
+		"fontsBody": "The Geist font is self-hosted and served from this site, so your browser makes no requests to external font providers. No third-party services receive your IP address when you load a page.",
+		"dataTitle": "Data we process",
+		"dataBody": "Like any web server, standard request information (such as the requested page and a timestamp) may be written to short-lived server logs for security and reliability. The quotes shown on the home page come from our own database and contain no personal data.",
+		"analyticsTitle": "Adding analytics later",
+		"analyticsBody": "If you add analytics to a project built on this template, load it only after the visitor has given consent, prefer a cookieless privacy-friendly tool, update the Content-Security-Policy in src/lib/csp.ts, and update this page."
 	}
 }

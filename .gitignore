@@ -31,6 +31,7 @@ yarn-error.log*
 
 # env files (can opt-in for commiting if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -44,10 +45,16 @@ next-env.d.ts
 
 /.idea
 /.vscode
-/.cursor
 
 certificates
 
 *storybook.log
 
 storybook-static
+
+# claude local
+.claude/settings.local.json
+
+# test output
+/playwright-report
+/test-results

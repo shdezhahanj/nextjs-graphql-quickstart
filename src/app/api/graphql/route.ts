@@ -1,15 +1,6 @@
-import { createYoga } from 'graphql-yoga';
-import { schema } from '@/graphql/schema';
+import { createYogaServer } from '@/graphql/yoga';
 
-interface NextContext {
-	params: Promise<Record<string, string>>;
-}
-
-const { handleRequest } = createYoga<NextContext>({
-	schema,
-	graphqlEndpoint: '/api/graphql',
-	fetchAPI: { Response },
-});
+const { handleRequest } = createYogaServer();
 
 export {
 	handleRequest as GET,
