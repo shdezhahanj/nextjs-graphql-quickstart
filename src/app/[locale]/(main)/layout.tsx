@@ -9,7 +9,7 @@ export default async function MainLayout({ children }: LayoutProps) {
 	return (
 		<>
 			<Header />
-			{children}
+			<main id="main-content">{children}</main>
 			<Footer />
 		</>
 	);

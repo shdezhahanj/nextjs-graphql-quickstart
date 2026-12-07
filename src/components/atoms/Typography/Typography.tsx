@@ -27,6 +27,7 @@ const Text: FC<ITypography> = ({ children, className, ...rest }) => {
 
 export interface ITitle extends ITypography {
 	level: TitleLevelType;
+	id?: string;
 }
 
 const Title: FC<ITitle> = ({ level, className, ...rest }) => {

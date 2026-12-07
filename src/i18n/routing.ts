@@ -8,6 +8,8 @@ export const routing = defineRouting({
 	locales: locales,
 	defaultLocale: 'en',
 	localePrefix: 'as-needed',
+	// Privacy: this site sets no cookies, so do not remember the locale in one.
+	localeCookie: false,
 });
 
 export const { Link, redirect, usePathname, useRouter } =

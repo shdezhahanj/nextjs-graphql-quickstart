@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { type FC, forwardRef, type InputHTMLAttributes } from 'react';
+import { forwardRef, type InputHTMLAttributes } from 'react';
 import { type AvailableIcons, Icon } from '@/components/atoms/Icon/Icon';
 import { Typography } from '@/components/atoms/Typography/Typography';
 import { Feedback } from './Feedback';
@@ -35,7 +35,7 @@ export interface IInput extends InputHTMLAttributes<HTMLInputElement> {
 		className?: string;
 	};
 }
-export const Input: FC<IInput> = forwardRef<HTMLInputElement, IInput>(
+export const Input = forwardRef<HTMLInputElement, IInput>(
 	(
 		{
 			id,

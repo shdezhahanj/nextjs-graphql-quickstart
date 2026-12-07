@@ -8,12 +8,38 @@
 		"techStackDescription": "Het benutten van de beste tools en frameworks om uitzonderlijke webervaringen te leveren met type veiligheid, prestaties en ontwikkelaarservaring in gedachten.",
 		"readyToStart": "Klaar om te Beginnen met Bouwen?",
 		"readyDescription": "Kloon de repository en begin met het bouwen van uw volgende geweldige project met deze krachtige, productie-klare sjabloon.",
-		"starOnGitHub": "Ster op GitHub"
+		"starOnGitHub": "Ster op GitHub",
+		"quoteHeading": "Citaat van het moment",
+		"newQuote": "Nieuw citaat"
 	},
 	"NotFound": {
 		"title": "404 - Pagina Niet Gevonden",
 		"description": "Sorry, de pagina die u zoekt bestaat niet of is verplaatst.",
 		"errorCode": "Foutcode: 404",
 		"goHome": "Ga naar Home"
+	},
+	"Metadata": {
+		"siteDescription": "Een moderne full-stack Next.js starter met GraphQL, Prisma, Apollo Client en Redux Toolkit, test-first gebouwd met sterke SEO- en privacystandaarden.",
+		"homeTitle": "Next.js GraphQL Quickstart - een test-first full-stack starter",
+		"homeDescription": "Een productieklare Next.js 16 starter met GraphQL (Yoga en Pothos), Prisma, Apollo Client, Redux Toolkit, Tailwind CSS, i18n, SEO en privacy ingebouwd.",
+		"privacyTitle": "Privacy",
+		"privacyDescription": "Deze site plaatst geen cookies en gebruikt geen trackers. Lees welke gegevens worden verwerkt en hoe u analytics met toestemming toevoegt.",
+		"notFoundTitle": "Pagina niet gevonden",
+		"ogAlt": "Next.js GraphQL Quickstart"
+	},
+	"Footer": {
+		"privacy": "Privacy"
+	},
+	"Privacy": {
+		"title": "Privacy",
+		"intro": "We houden deze site zo privé mogelijk. Deze pagina legt uit wat wel en niet wordt verwerkt wanneer u de site bezoekt.",
+		"cookiesTitle": "Cookies en trackers",
+		"cookiesBody": "Deze site plaatst geen cookies en bevat geen analyse-, advertentie- of trackingscripts. Uw gekozen thema wordt opgeslagen in uw eigen browser (local storage) en nooit naar een server gestuurd.",
+		"fontsTitle": "Lettertypen en derde partijen",
+		"fontsBody": "Het lettertype Geist wordt zelf gehost en vanaf deze site geleverd, zodat uw browser geen verzoeken doet naar externe lettertypeaanbieders. Geen enkele externe dienst ontvangt uw IP-adres wanneer u een pagina laadt.",
+		"dataTitle": "Gegevens die we verwerken",
+		"dataBody": "Zoals elke webserver kan standaard verzoekinformatie (zoals de opgevraagde pagina en een tijdstempel) worden vastgelegd in kortlevende serverlogs voor beveiliging en betrouwbaarheid. De citaten op de homepage komen uit onze eigen database en bevatten geen persoonsgegevens.",
+		"analyticsTitle": "Later analytics toevoegen",
+		"analyticsBody": "Voegt u analytics toe aan een project dat op dit sjabloon is gebouwd, laad het dan pas nadat de bezoeker toestemming heeft gegeven, kies bij voorkeur een cookievrije privacyvriendelijke tool, pas de Content-Security-Policy in src/lib/csp.ts aan en werk deze pagina bij."
 	}
 }

@@ -1,34 +1,83 @@
-'use client';
-import { useQuery } from '@apollo/client/react';
 import classNames from 'classnames';
-import { useTranslations } from 'next-intl';
-import { Icon, Loading, Typography } from '@/components';
+import type { Metadata } from 'next';
+import { connection } from 'next/server';
+import { hasLocale } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Icon, Typography } from '@/components';
 import { defaultButtonClasses } from '@/components/atoms/Button/Button';
 import IconBox from '@/components/molecules/IconBox/IconBox';
-import { GetSentences } from '@/graphql/gql/main-gql';
-import { FEATURES } from '@/utils/constants';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { site } from '@/config/site';
+import { type LocaleType, routing } from '@/i18n/routing';
+import { getNonce } from '@/lib/nonce';
+import { absoluteUrl, buildMetadata, localizedPath } from '@/lib/seo';
+import { getRandomSentence } from '@/server/sentences';
+import { FEATURES, STAGGER_CLASSES } from '@/utils/constants';
+import { QuoteRefresh } from './_components/QuoteRefresh/QuoteRefresh';
 
-interface SentenceData {
-	sentence?: {
-		id: string;
-		quote?: string | null;
-		author?: string | null;
-	};
+interface IPageProps {
+	params: Promise<{ locale: string }>;
 }
 
-export default function HomePage() {
-	const t = useTranslations('HomePage');
-	const { data, loading } = useQuery<SentenceData>(GetSentences, {
-		fetchPolicy: 'network-only',
+export async function generateMetadata({
+	params,
+}: IPageProps): Promise<Metadata> {
+	const { locale } = await params;
+	return buildMetadata({
+		locale: (hasLocale(routing.locales, locale)
+			? locale
+			: routing.defaultLocale) as LocaleType,
+		path: '/',
+		titleKey: 'homeTitle',
+		descriptionKey: 'homeDescription',
 	});
+}
+
+const loadQuote = async () => {
+	try {
+		return await getRandomSentence({
+			select: { id: true, quote: true, author: true },
+		});
+	} catch (error) {
+		console.error('Could not load a quote', error);
+		return null;
+	}
+};
+
+export default async function HomePage({ params }: IPageProps) {
+	const { locale } = await params;
+	setRequestLocale(locale);
+	// A fresh quote on every request, so opt out of static prerendering.
+	await connection();
+
+	const t = await getTranslations('HomePage');
+	const tMeta = await getTranslations('Metadata');
+	const nonce = await getNonce();
+	const quote = await loadQuote();
 
 	return (
 		<div className="mx-auto flex w-full max-w-5xl flex-col">
+			<JsonLd
+				nonce={nonce}
+				data={{
+					'@type': 'WebPage',
+					'@id': `${absoluteUrl(localizedPath(locale as LocaleType, '/'))}#webpage`,
+					url: absoluteUrl(localizedPath(locale as LocaleType, '/')),
+					name: tMeta('homeTitle'),
+					description: tMeta('homeDescription'),
+					inLanguage: locale,
+					isPartOf: { '@id': `${site.url}/#website` },
+				}}
+			/>
+
 			{/* Hero Section */}
-			<section className="flex w-full items-center justify-center px-6 py-16">
+			<section
+				aria-labelledby="hero-heading"
+				className="flex w-full items-center justify-center px-6 py-16"
+			>
 				<div className="mx-auto flex w-full flex-col items-center gap-8 text-center">
 					<div className="inline-flex items-center gap-2 rounded-full border border-br-regular bg-background-component px-4 py-2 text-sm font-medium">
-						<span className="relative flex h-2 w-2">
+						<span className="relative flex h-2 w-2" aria-hidden="true">
 							<span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
 							<span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
 						</span>
@@ -39,6 +88,7 @@ export default function HomePage() {
 						<div className="bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent">
 							<Typography.Title
 								level="h1"
+								id="hero-heading"
 								className="text-5xl font-bold sm:text-6xl lg:text-7xl"
 							>
 								{t('title')}
@@ -52,7 +102,7 @@ export default function HomePage() {
 
 					<div className="flex flex-col gap-4 sm:flex-row">
 						<a
-							href="https://github.com/shdezhahanj/nextjs-graphql-quickstart"
+							href={site.social.repository}
 							target="_blank"
 							className={classNames(
 								'cursor-pointer justify-center gap-3 transition-all hover:scale-105 hover:shadow-xl',
@@ -67,44 +117,26 @@ export default function HomePage() {
 				</div>
 			</section>
 
-			{/* Quote Section */}
-			<section className="w-full px-6 py-12">
+			{/* Quote Section: rendered on the server so crawlers see it */}
+			<section aria-labelledby="quote-heading" className="w-full px-6 py-12">
+				<h2 id="quote-heading" className="sr-only">
+					{t('quoteHeading')}
+				</h2>
 				<div className="mx-auto w-full">
-					{!loading ? (
-						<div className="group relative">
-							<div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-primary to-accent opacity-30 blur transition duration-700 group-hover:opacity-50" />
-							<div className="relative flex flex-col gap-6 rounded-2xl border border-br-regular bg-background-component p-8 sm:p-12">
-								<Icon
-									name="React"
-									size="3em"
-									className="absolute right-6 top-6 opacity-10 text-text-secondary sm:right-10 sm:top-10"
-								/>
-								<Typography.Paragraph className="relative z-10 text-xl italic leading-relaxed sm:text-2xl">
-									"{data?.sentence?.quote}"
-								</Typography.Paragraph>
-								<div className="flex items-center gap-3">
-									<div className="h-px flex-1 bg-br-regular" />
-									<Typography.Text className="text-base font-semibold text-primary sm:text-lg">
-										{data?.sentence?.author}
-									</Typography.Text>
-									<div className="h-px flex-1 bg-br-regular" />
-								</div>
-							</div>
-						</div>
-					) : (
-						<div className="flex justify-center py-16">
-							<Loading />
-						</div>
-					)}
+					<QuoteRefresh initialQuote={quote} />
 				</div>
 			</section>
 
 			{/* Tech Stack Section */}
-			<section className="w-full px-6 py-16">
+			<section
+				aria-labelledby="tech-stack-heading"
+				className="w-full px-6 py-16"
+			>
 				<div className="mx-auto w-full max-w-6xl">
 					<div className="mb-12 flex flex-col items-center gap-4 text-center">
 						<Typography.Title
 							level="h2"
+							id="tech-stack-heading"
 							className="text-3xl font-bold sm:text-4xl lg:text-5xl"
 						>
 							{t('techStack')}
@@ -114,29 +146,29 @@ export default function HomePage() {
 						</Typography.Paragraph>
 					</div>
 
-					<div className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+					<ul className="grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
 						{FEATURES.map((item, index) => (
-							<div
+							<li
 								key={item.id}
-								className="animate-fade-in"
-								style={{
-									animationDelay: `${index * 50}ms`,
-									animationFillMode: 'backwards',
-								}}
+								className={classNames(
+									'animate-fade-in [animation-fill-mode:backwards]',
+									STAGGER_CLASSES[index],
+								)}
 							>
 								<IconBox icon={item.icon} title={item.title} />
-							</div>
+							</li>
 						))}
-					</div>
+					</ul>
 				</div>
 			</section>
 
 			{/* CTA Section */}
-			<section className="w-full px-6 py-16">
+			<section aria-labelledby="cta-heading" className="w-full px-6 py-16">
 				<div className="mx-auto w-full rounded-2xl border border-br-regular bg-background-component p-12 text-center">
 					<div className="flex flex-col items-center gap-6">
 						<Typography.Title
 							level="h3"
+							id="cta-heading"
 							className="text-2xl font-bold sm:text-3xl"
 						>
 							{t('readyToStart')}
@@ -145,7 +177,7 @@ export default function HomePage() {
 							{t('readyDescription')}
 						</Typography.Paragraph>
 						<a
-							href="https://github.com/shdezhahanj/nextjs-graphql-quickstart"
+							href={site.social.repository}
 							target="_blank"
 							className={classNames(
 								'cursor-pointer justify-center gap-3 transition-all hover:scale-105 hover:shadow-xl',

@@ -1,0 +1,71 @@
+{
+	"$schema": "https://json.schemastore.org/claude-code-settings.json",
+	"permissions": {
+		"allow": [
+			"Bash(npm run lint)",
+			"Bash(npm run type-check)",
+			"Bash(npm run test)",
+			"Bash(npm run test:*)",
+			"Bash(npm run verify)",
+			"Bash(npm run build)",
+			"Bash(npm run format:fix)",
+			"Bash(npx vitest *)",
+			"Bash(npx playwright test *)",
+			"Bash(npx prisma generate)"
+		],
+		"deny": [
+			"Read(./.env)",
+			"Read(./.env.local)",
+			"Read(./.env.development)",
+			"Read(./.env.development.local)",
+			"Read(./.env.production)",
+			"Read(./.env.production.local)",
+			"Read(./.env.test)",
+			"Read(./.env.test.local)"
+		]
+	},
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "Edit|Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-files.sh"
+					}
+				]
+			},
+			{
+				"matcher": "Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/tdd-guard.sh"
+					}
+				]
+			}
+		],
+		"PostToolUse": [
+			{
+				"matcher": "Edit|Write",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format.sh"
+					}
+				]
+			}
+		],
+		"Stop": [
+			{
+				"hooks": [
+					{
+						"type": "command",
+						"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/verify-changed.sh",
+						"timeout": 180
+					}
+				]
+			}
+		]
+	}
+}

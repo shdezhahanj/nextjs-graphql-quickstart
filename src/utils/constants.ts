@@ -53,3 +53,18 @@ export const FEATURES: IFeature[] = [
 		title: 'Biome',
 	},
 ];
+
+/**
+ * Staggered fade-in delays as literal Tailwind classes. Inline `style`
+ * attributes are blocked by our Content-Security-Policy.
+ */
+export const STAGGER_CLASSES = [
+	'[animation-delay:0ms]',
+	'[animation-delay:50ms]',
+	'[animation-delay:100ms]',
+	'[animation-delay:150ms]',
+	'[animation-delay:200ms]',
+	'[animation-delay:250ms]',
+	'[animation-delay:300ms]',
+	'[animation-delay:350ms]',
+];

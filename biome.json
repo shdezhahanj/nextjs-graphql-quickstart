@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.7/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
 	"vcs": {
 		"enabled": false,
 		"clientKind": "git",
@@ -17,6 +17,11 @@
 			"!**/styles/theme",
 			"!**/src/generated",
 			"!**/storybook-static",
+			"!**/coverage",
+			"!**/*.md",
+			"!**/playwright-report",
+			"!**/test-results",
+			"!.claude/settings.local.json",
 			"!next-env.d.ts"
 		]
 	},

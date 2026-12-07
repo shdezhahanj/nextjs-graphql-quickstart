@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { type AvailableIcons, Icon } from './Icon';
 import { Icons } from './Icons';
 

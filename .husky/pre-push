@@ -1,7 +1,11 @@
-echo '👷🔨 Building the magic... Here we go! 👷🔨'
+echo '🚀 Verifying before push: lint, type-check, tests and build...'
+
+npm run verify || {
+	echo '❌ Verification failed. Fix the errors above before pushing!'
+	exit 1
+}
 
 npm run build || {
-	echo '❌ Oh no! Build failed! 🚨
-            Call Bob! We need to fix this mess! 🔧'
+	echo '❌ Build failed. Fix the errors above before pushing!'
 	exit 1
 }

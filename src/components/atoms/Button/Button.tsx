@@ -7,6 +7,7 @@ interface IProps {
 	variant?: 'contained' | 'outlined';
 	color?: 'primary';
 	type?: 'submit' | 'button';
+	disabled?: boolean;
 	onClick?: () => void;
 }
 
@@ -16,6 +17,7 @@ export const Button: FC<IProps> = ({
 	color,
 	className,
 	onClick,
+	disabled,
 	type = 'button',
 }) => {
 	return (
@@ -27,6 +29,7 @@ export const Button: FC<IProps> = ({
 				className,
 			)}
 			type={type}
+			disabled={disabled}
 		>
 			{children}
 		</button>

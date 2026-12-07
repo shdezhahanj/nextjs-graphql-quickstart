@@ -1,9 +1,26 @@
-echo '🏗️👷 Styling, testing, and building your project... Let’s roll!'
+echo '🏗️👷 Formatting and testing staged files... Let’s roll!'
 
-npm run format:fix || {
-	echo '😤🚫 Not today! Your code needs a serious makeover! 💄
-            biome Check Failed. Fix the errors above and try again!'
+staged=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(ts|tsx|mts|js|jsx|json|css)$' || true)
+
+if [ -z "$staged" ]; then
+	exit 0
+fi
+
+# shellcheck disable=SC2086
+npx biome check --fix --no-errors-on-unmatched $staged || {
+	echo '😤🚫 Biome check failed. Fix the errors above and try again!'
 	exit 1
 }
 
-echo '✅ You did it! Committing now... 🎉'
+# Re-stage anything biome fixed.
+# shellcheck disable=SC2086
+git add $staged
+
+# Run only the tests related to the staged source files.
+# shellcheck disable=SC2086
+npx vitest related --run --passWithNoTests --project unit --project server $staged || {
+	echo '❌ Related tests failed. Fix them before committing!'
+	exit 1
+}
+
+echo '✅ Ready to commit! 🎉'

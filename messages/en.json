@@ -8,12 +8,38 @@
 		"techStackDescription": "Leveraging the best tools and frameworks to deliver exceptional web experiences with type safety, performance, and developer experience in mind.",
 		"readyToStart": "Ready to Start Building?",
 		"readyDescription": "Clone the repository and start building your next amazing project with this powerful, production-ready template.",
-		"starOnGitHub": "Star on GitHub"
+		"starOnGitHub": "Star on GitHub",
+		"quoteHeading": "Quote of the moment",
+		"newQuote": "New quote"
 	},
 	"NotFound": {
 		"title": "404 - Page Not Found",
 		"description": "Sorry, the page you are looking for doesn't exist or has been moved.",
 		"errorCode": "Error Code: 404",
 		"goHome": "Go Home"
+	},
+	"Metadata": {
+		"siteDescription": "A modern, full-stack Next.js starter with GraphQL, Prisma, Apollo Client and Redux Toolkit, built test-first with strong SEO and privacy defaults.",
+		"homeTitle": "Next.js GraphQL Quickstart - a test-first full-stack starter",
+		"homeDescription": "A production-ready Next.js 16 starter with GraphQL (Yoga and Pothos), Prisma, Apollo Client, Redux Toolkit, Tailwind CSS, i18n, SEO and privacy built in.",
+		"privacyTitle": "Privacy",
+		"privacyDescription": "This site sets no cookies and uses no trackers. Read what data is processed and how to add consent-based analytics.",
+		"notFoundTitle": "Page not found",
+		"ogAlt": "Next.js GraphQL Quickstart"
+	},
+	"Footer": {
+		"privacy": "Privacy"
+	},
+	"Privacy": {
+		"title": "Privacy",
+		"intro": "We keep this site as private as possible. This page explains what is and is not processed when you visit.",
+		"cookiesTitle": "Cookies and trackers",
+		"cookiesBody": "This site does not set any cookies and contains no analytics, advertising or tracking scripts. Your preferred theme is stored in your own browser (local storage) and never sent to a server.",
+		"fontsTitle": "Fonts and third parties",
+		"fontsBody": "The Geist font is self-hosted and served from this site, so your browser makes no requests to external font providers. No third-party services receive your IP address when you load a page.",
+		"dataTitle": "Data we process",
+		"dataBody": "Like any web server, standard request information (such as the requested page and a timestamp) may be written to short-lived server logs for security and reliability. The quotes shown on the home page come from our own database and contain no personal data.",
+		"analyticsTitle": "Adding analytics later",
+		"analyticsBody": "If you add analytics to a project built on this template, load it only after the visitor has given consent, prefer a cookieless privacy-friendly tool, update the Content-Security-Policy in src/lib/csp.ts, and update this page."
 	}
 }

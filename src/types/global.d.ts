@@ -5,3 +5,9 @@ export interface IFeature {
 	icon: AvailableIcons;
 	title: string;
 }
+
+export interface ISentence {
+	id: string;
+	quote?: string | null;
+	author?: string | null;
+}

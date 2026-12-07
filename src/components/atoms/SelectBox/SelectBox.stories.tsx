@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { SelectBox } from './SelectBox';
 
 const meta: Meta<typeof SelectBox> = {
